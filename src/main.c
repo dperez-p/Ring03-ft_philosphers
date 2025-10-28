@@ -6,12 +6,12 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 19:18:55 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/27 19:31:35 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/10/28 10:54:09 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-//Skeletón of philosphers
+
 
 int	main(int ac, char **av)
 {
@@ -19,14 +19,17 @@ int	main(int ac, char **av)
 
 	if (ac == 5 || ac == 6)
 	{
-		/* code */
+		data.error_flag = 0;
+		parse_input(&data, av);
+		if (!data.error_flag)
+		{
+			data_init(&data);
+		}
+		
 	}
 	
 }
-//parse inputs
-	//convert each "timte_to" inputs to milliseconds
-	//Hanle input errors
-	//Handle the optional input of the total meals a philo must eat
+
 
 // initialize data
 	//malloc an array of philosphers

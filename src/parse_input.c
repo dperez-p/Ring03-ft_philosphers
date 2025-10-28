@@ -6,12 +6,13 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 19:15:09 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/27 19:31:20 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/10/28 10:40:09 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+/* Convert a string to a long integer with certains conditions */
 static long	ft_atol(const char *s)
 {
 	long	res;
@@ -31,6 +32,7 @@ static long	ft_atol(const char *s)
 	return (res);
 }
 
+/* Check if the input is within the valid integer range */
 static long	check_int_range(t_data *data, char *av)
 {
 	long	input;

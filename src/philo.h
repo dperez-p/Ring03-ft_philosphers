@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 19:45:33 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/27 19:25:02 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/10/28 13:06:56 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,5 +101,11 @@ typedef enum e_ftcode
 	DETACH,
 	DESTROY,
 }	t_ftcode;
+
+/* Function prototypes */
+void	parse_input(t_data *data, char **av);
+void	handle_mutex(t_mutex *mutex, t_ftcode data);
+void	handle_thread(pthread_t *thread, void *(*routine)(void *),
+			void *t_data, t_ftcode ftcode);
 
 #endif
