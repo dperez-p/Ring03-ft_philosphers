@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 19:18:55 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/28 10:54:09 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/10/30 12:23:32 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int	main(int ac, char **av)
 		if (!data.error_flag)
 		{
 			data_init(&data);
+			simulation(&data)
 		}
 		
 	}

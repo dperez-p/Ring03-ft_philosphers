@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 19:45:33 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/28 13:06:56 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/10/30 13:06:52 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,5 +107,9 @@ void	parse_input(t_data *data, char **av);
 void	handle_mutex(t_mutex *mutex, t_ftcode data);
 void	handle_thread(pthread_t *thread, void *(*routine)(void *),
 			void *t_data, t_ftcode ftcode);
+void	wait_all_threads(t_data *data);
+void	active_thread_counter(t_mutex *mutex, long *count);
+void	set_bool(t_mutex *mutex, bool *dst, bool value);
+bool	get_bool(t_mutex *mutex, bool *value);
 
 #endif

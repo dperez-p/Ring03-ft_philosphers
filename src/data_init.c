@@ -6,15 +6,33 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 10:49:09 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/28 13:26:27 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/10/30 13:06:42 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+/* Assigns left and right forks for each philo, alternating selecion */
+static void	assign_forks(t_philo *philo, t_fork *fork_array, int philo_index)
+{
+	int	philo_total;
+
+	philo_total = philo->data->philo_total;
+	if (philo->philo_id % 2 != 0)
+	{
+		philo->left_fork = &fork_array[(philo_index + 1) % philo_total];
+		philo->right_fork = &fork_array[(philo_index)];
+	}
+	if (philo->philo_id % 2 == 0)
+	{
+		philo->left_fork = &fork_array[philo_index];
+		philo->right_fork = &fork_array[(philo_index + 1) % philo_total];
+	}
+}
+/* Initialize each philo */
 static void	philo_init(t_data *data)
 {
-	int	i;
+	int		i;
 	t_philo	*philo;
 
 	i = 0;
@@ -24,10 +42,20 @@ static void	philo_init(t_data *data)
 		philo->philo_id = i + 1;
 		philo->meal_count = 0;
 		philo->max_meals = false;
-		
+		handle_mutex(&philo->philo_mutex, INIT);
+		philo->data = data;
+		assign_forks(philo, data->forks_array, i);
+		i++;
 	}
-	
 }
+void	*single_philo(void *index)
+{
+	t_philo	*philo;
+
+	philo = (t_philo *)index;
+	wait_all
+}
+
 
 /* Initialize data structure */
 void	data_init(t_data *data)
