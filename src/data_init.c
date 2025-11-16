@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 10:49:09 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/30 13:06:42 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/11/11 09:45:54 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ static void	assign_forks(t_philo *philo, t_fork *fork_array, int philo_index)
 		philo->right_fork = &fork_array[(philo_index + 1) % philo_total];
 	}
 }
+
 /* Initialize each philo */
 static void	philo_init(t_data *data)
 {
@@ -48,14 +49,22 @@ static void	philo_init(t_data *data)
 		i++;
 	}
 }
+
+/* Threads to handle a singular philo */
 void	*single_philo(void *index)
 {
 	t_philo	*philo;
 
 	philo = (t_philo *)index;
-	wait_all
+	wait_all_threads(philo->data);
+	set_long(&philo->philo_mutex, &philo->meal_time, gettime(MILLISECONDS));
+	active_thread_counter(&philo->data->acces_mutex,
+		&philo->data->active_philos_count);
+	philo_status(TAKES_LEFTFORK, philo);
+	while (!get_bool(&philo->data->acces_mutex, &philo->data->end_time))
+		ft_usleep (200, philo->data);
+	return (NULL);
 }
-
 
 /* Initialize data structure */
 void	data_init(t_data *data)

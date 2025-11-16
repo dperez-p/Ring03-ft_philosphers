@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 12:16:44 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/28 13:05:36 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/11/14 18:38:49 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	handle_thread(pthread_t *thread, void *(*routine)(void *),
 	void *t_data, t_ftcode ftcode)
 {
 	if (ftcode == CREATE)
-		thread_error_handle(phthread_create(thread, NULL,
+		thread_error_handle(pthread_create(thread, NULL,
 				routine, t_data), ftcode);
 	else if (ftcode == JOIN)
 		thread_error_handle(pthread_join(*thread, NULL), ftcode);

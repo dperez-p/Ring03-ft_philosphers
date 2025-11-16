@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 19:45:33 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/10/30 13:06:52 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/11/14 18:48:04 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,16 @@
 /* Custom macros */
 # define PHILO_MAX 200
 
+
+/* ANSI Colour fo text formatting */
+# define RESET		"\033[0m"
+# define RED		"\033[1;31m"
+# define GREEN		"\033[1;32m"
+# define YELLOW		"\033[1;33m"
+# define MAGENTA	"\033[1;34m"
+# define CYAN		"\033[1;35m"
+# define WHITE		"\033[1;36m"
+
 /* Structures */
 typedef struct s_data	t_data;
 
@@ -37,6 +47,7 @@ typedef struct s_fork
 	t_mutex	fork_mutex;
 	int		fork_id;
 }	t_fork;
+
 /* For each philo */
 typedef struct s_philo
 {
@@ -60,11 +71,11 @@ typedef struct s_data
 	long		time_to_sleep;
 	long		meals_total;
 	long		start_time;
+	long		active_philos_count;
 	bool		end_time;
 	bool		threadds_ready;
-	bool		active_philos_count;
 	bool		error_flag;
-	pthread_t	death_cheack;
+	pthread_t	death_check;
 	t_fork		*forks_array;
 	t_philo		*philos_array;
 	t_mutex		acces_mutex;
@@ -79,13 +90,13 @@ typedef enum e_status
 	TAKES_RIGHTFORK,
 	EATING,
 	SLEEPING,
-	DIEAD,
+	DIED,
 }	t_philo_status;
 
 /* Units time for the duration with gettime*/
 typedef enum e_time_unit
 {
-	SECOND,
+	SECONDS,
 	MILLISECONDS,
 	MICROSECONDS,
 }	t_time_unit;
@@ -102,6 +113,10 @@ typedef enum e_ftcode
 	DESTROY,
 }	t_ftcode;
 
+/* Data init */
+void	*single_philo(void *index);
+void	data_init(t_data *data);
+
 /* Function prototypes */
 void	parse_input(t_data *data, char **av);
 void	handle_mutex(t_mutex *mutex, t_ftcode data);
@@ -111,5 +126,25 @@ void	wait_all_threads(t_data *data);
 void	active_thread_counter(t_mutex *mutex, long *count);
 void	set_bool(t_mutex *mutex, bool *dst, bool value);
 bool	get_bool(t_mutex *mutex, bool *value);
+void	philo_status(t_philo_status status, t_philo	*philo);
+void	*death_confirm(void *philo_data);
+
+/* Simulation function */
+void	simulation(t_data *data);
+
+/* Utils functions */
+void	error_msg(const char *error_msg);
+void	*ft_malloc(size_t bytes);
+long	gettime(t_time_unit time_unit);
+void	ft_usleep(long sleep_time, t_data *data);
+
+/* Protected */
+void	set_bool(t_mutex *mutex, bool *dst, bool value);
+bool	get_bool(t_mutex *mutex, bool *value);
+void	set_long(t_mutex *mutex, long *dst, long value);
+long	get_long(t_mutex *mutex, long *value);
+
+/* Memory controler */
+void	free_matrix(t_data *data);
 
 #endif
