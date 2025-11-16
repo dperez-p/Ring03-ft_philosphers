@@ -6,7 +6,7 @@
 /*   By: dperez-p <dperez-p@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 18:08:17 by dperez-p          #+#    #+#             */
-/*   Updated: 2025/11/14 18:53:22 by dperez-p         ###   ########.fr       */
+/*   Updated: 2025/11/16 19:49:17 by dperez-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,11 @@ long	gettime(t_time_unit time_unit)
 		return (1);
 	}
 	if (time_unit == MILLISECONDS)
-		return (current_time.tv_sec * 1000 + current_time.tv_sec / 1000);
+		return (current_time.tv_sec * 1000 + current_time.tv_usec / 1000);
 	else if (time_unit == MICROSECONDS)
-		return (current_time.tv_sec * 1000000 + current_time.tv_sec);
+		return (current_time.tv_sec * 1000000 + current_time.tv_usec);
 	else if (time_unit == SECONDS)
-		return (current_time.tv_sec + current_time.tv_sec / 1000000);
+		return (current_time.tv_sec + current_time.tv_usec / 1000000);
 	else
 	{
 		error_msg("Invalid time unit specified");
